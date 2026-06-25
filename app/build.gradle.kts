@@ -128,3 +128,21 @@ dependencies {
   "ksp"(libs.androidx.room.compiler)
   "ksp"(libs.moshi.kotlin.codegen)
 }
+
+tasks.register("copyMyApk") {
+    dependsOn("assembleDebug")
+    doLast {
+        val srcFile = file("build/outputs/apk/debug/app-debug.apk")
+        val destFile1 = file("${rootDir}/.build-outputs/app-debug.apk")
+        val destFile2 = file("${rootDir}/APK_DOWNLOAD/app-debug.apk")
+        
+        destFile1.parentFile.mkdirs()
+        destFile2.parentFile.mkdirs()
+        
+        srcFile.copyTo(destFile1, overwrite = true)
+        srcFile.copyTo(destFile2, overwrite = true)
+        
+        println("Copied successfully to ${destFile1.absolutePath}")
+        println("Copied successfully to ${destFile2.absolutePath}")
+    }
+}
